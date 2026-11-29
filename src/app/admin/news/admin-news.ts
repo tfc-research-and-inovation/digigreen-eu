@@ -4,10 +4,11 @@ import { RouterLink } from '@angular/router';
 import { AddButton } from '../shared/add-button';
 import { TruncateTitleDirective } from '../../shared/truncate-title.directive';
 import { AdminDataService, PAGE_SIZE } from '../admin-data.service';
+import {DatePipe} from '@angular/common';
 
 @Component({
   selector: 'app-admin-news',
-  imports: [RouterLink, AddButton, TruncateTitleDirective],
+  imports: [RouterLink, AddButton, DatePipe, TruncateTitleDirective],
   template: `
     <div class="flex items-center justify-between mb-6">
       <h1 class="text-2xl font-semibold text-[#2D3436]">News</h1>
@@ -31,7 +32,7 @@ import { AdminDataService, PAGE_SIZE } from '../admin-data.service';
               <td class="p-3">
                 <div class="w-80 truncate" appTruncateTitle>{{ row.title }}</div>
               </td>
-              <td class="p-3">{{ row.publish_date }}</td>
+              <td class="p-3">{{ row.publish_date | date: 'dd-MM-yyyy' }}</td>
               <td class="p-3">{{ row.is_published ? 'Yes' : 'No' }}</td>
               <td class="p-3">{{ row.is_archived ? 'Yes' : 'No' }}</td>
               <td class="p-3 space-x-3">

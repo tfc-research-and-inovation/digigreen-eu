@@ -18,6 +18,7 @@ import { AdminDataService, PAGE_SIZE } from '../admin-data.service';
         <thead class="text-left bg-gray-100">
           <tr>
             <th class="p-3">Title</th>
+            <th class="p-3">Project</th>
             <th class="p-3">Type</th>
             <th class="p-3">Publish date</th>
             <th class="p-3">Published</th>
@@ -28,6 +29,7 @@ import { AdminDataService, PAGE_SIZE } from '../admin-data.service';
           @for (row of data.value().rows; track row.id) {
             <tr class="border-t">
               <td class="p-3">{{ row.title }}</td>
+              <td class="p-3">{{ row.belongs_to_project }}</td>
               <td class="p-3">{{ row.resource_type }}</td>
               <td class="p-3">{{ row.publish_date }}</td>
               <td class="p-3">{{ row.is_published ? 'Yes' : 'No' }}</td>
