@@ -26,9 +26,9 @@ The three edits are independent. Do News first, check that the pattern works, th
 
 ## Task List
 - [x] Task 1: News table: the title truncates and shows a tooltip
-- [ ] Checkpoint A: build and browser check on News
+- [x] Checkpoint A: build and browser check on News
 - [x] Task 2: Resources and Projects tables: apply the same pattern
-- [ ] Checkpoint B: build and browser check on all three tables
+- [x] Checkpoint B: build and browser check on all three tables
 
 ## Risks and Mitigations
 | Risk | Impact | Mitigation |
