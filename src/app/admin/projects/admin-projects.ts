@@ -2,11 +2,12 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { AddButton } from '../shared/add-button';
+import { TruncateTitleDirective } from '../../shared/truncate-title.directive';
 import { AdminDataService, PAGE_SIZE } from '../admin-data.service';
 
 @Component({
   selector: 'app-admin-projects',
-  imports: [RouterLink, AddButton],
+  imports: [RouterLink, AddButton, TruncateTitleDirective],
   template: `
     <div class="flex items-center justify-between mb-6">
       <h1 class="text-2xl font-semibold text-[#2D3436]">Projects</h1>
@@ -26,7 +27,9 @@ import { AdminDataService, PAGE_SIZE } from '../admin-data.service';
         <tbody>
           @for (row of data.value().rows; track row.id) {
             <tr class="border-t">
-              <td class="p-3">{{ row.name }}</td>
+              <td class="p-3">
+                <div class="w-80 truncate" appTruncateTitle>{{ row.name }}</div>
+              </td>
               <td class="p-3">{{ row.status }}</td>
               <td class="p-3">{{ row.belongs_to_project }}</td>
               <td class="p-3 space-x-3">

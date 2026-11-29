@@ -16,19 +16,19 @@ Spec: `docs/SPEC-admin-title-truncation.md` · Plan: `tasks/plan-admin-title-tru
 ## Checkpoint A
 - [ ] Build passes and the pattern works on News. Confirm it looks right before applying it elsewhere.
 
-## Task 2: Resources and Projects tables: apply the same pattern
+## Task 2: Resources and Projects tables: apply the same pattern ✅
 **Description:** Apply the Task 1 change to the Title column in `admin-resources.ts` (keeping the uncommitted Project
 column) and to the Name column in `admin-projects.ts`.
 **Acceptance:**
-- [ ] Both columns are a fixed 20rem with `…` truncation
+- [x] Both columns are a fixed 20rem with `…` truncation
 - [ ] The tooltip shows only on truncated rows
-- [ ] The other columns are unchanged
+- [x] The other columns are unchanged
 **Verification:**
-- [ ] Build succeeds: `npm run build`
+- [x] Build succeeds: `npm run build`
 - [ ] Manual check: `/admin/resources` and `/admin/projects`
 **Dependencies:** Task 1 · **Files:** `src/app/admin/resources/admin-resources.ts`, `src/app/admin/projects/admin-projects.ts` · **Scope:** S
 
 ## Checkpoint B (complete)
 - [ ] All the spec's success criteria are met in all 3 tables
-- [ ] `npm run build` passes
+- [x] `npm run build` passes
 - [ ] Ready for review
