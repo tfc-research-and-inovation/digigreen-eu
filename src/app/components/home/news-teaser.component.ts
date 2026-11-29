@@ -1,3 +1,4 @@
+import { TruncateTitleDirective } from '../../shared/truncate-title.directive';
 import { Component, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NewsItem } from '../../models';
@@ -6,7 +7,7 @@ import { DatePipe } from '@angular/common';
 @Component({
   selector: 'app-news-teaser',
   standalone: true,
-  imports: [RouterLink, DatePipe],
+  imports: [TruncateTitleDirective, RouterLink, DatePipe],
   template: `
     <div class="bg-white rounded-2xl border border-[#E8E4DC] p-6 md:p-8 flex flex-col">
       <h3 class="text-lg font-semibold text-[#2D3436] mb-4">Latest News</h3>
@@ -18,7 +19,7 @@ import { DatePipe } from '@angular/common';
             <li class="border-b border-[#E8E4DC] pb-4 last:border-0 last:pb-0">
               <p class="text-xs text-[#7C9082] mb-1">{{ item.publish_date | date:'mediumDate' }}</p>
               <a [routerLink]="'/news-detail'" [queryParams]="{id: item.id}"
-                 class="text-sm font-medium text-[#2D3436] hover:text-[#7C9082] transition-colors line-clamp-2">
+                 class="text-sm font-medium text-[#2D3436] hover:text-[#7C9082] transition-colors line-clamp-2" appTruncateTitle>
                 {{ item.title }}
               </a>
             </li>
