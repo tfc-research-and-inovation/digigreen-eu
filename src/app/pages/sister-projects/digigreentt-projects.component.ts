@@ -1,5 +1,5 @@
 import {Component, OnInit, inject, signal, computed} from '@angular/core';
-import { SisterProjectsService } from '../../services/sister-projects.service';
+import { ProjectsService } from '../../services/projects.service';
 import { SisterProject } from '../../models';
 import { PageHeaderComponent } from '../../components/shared/page-header.component';
 import { ProjectCardComponent } from '../../components/sister-projects/project-card.component';
@@ -70,7 +70,7 @@ import { RouterLink } from '@angular/router';
   `,
 })
 export class DigigreenTTProjectsComponent implements OnInit {
-  private service = inject(SisterProjectsService);
+  private service = inject(ProjectsService);
 
   readonly statuses = ['All', 'Onboard', 'Collaborator'];
 

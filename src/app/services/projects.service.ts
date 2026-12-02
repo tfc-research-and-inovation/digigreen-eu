@@ -4,7 +4,7 @@ import { Observable, map } from 'rxjs';
 import { SisterProject } from '../models';
 
 @Injectable({ providedIn: 'root' })
-export class SisterProjectsService {
+export class ProjectsService {
   private http = inject(HttpClient);
   private url = '/data/sister-projects.json';
 
