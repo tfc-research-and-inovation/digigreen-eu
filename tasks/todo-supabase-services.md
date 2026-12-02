@@ -55,15 +55,15 @@ Before each browser check: `npm run db:start && npm run db:reset`, then `npm sta
 - [x] Home (3 latest), News list, Archive and `/news/<id>` render; `/news/does-not-exist` shows the not-found state
 **Dependencies:** None · **Files:** `services/news.service.ts`, `models/index.ts`, `components/news/news-card.component.ts`, `components/home/news-teaser.component.ts`, `pages/news-detail/news-detail.component.ts` (+ `news`/`archive` pages only if types force it) · **Scope:** M
 
-## Task 5: Resources from Supabase
+## Task 5: Resources from Supabase ✅
 **Description:** `ResourcesService` reads `resources` with `is_published = true`. `Resource = Tables<'resources'>`; the template uses `belongs_to_project`.
 **Acceptance:**
-- [ ] `getAll`: `.eq('is_published', true).order('publish_date', { ascending: false, nullsFirst: false })`
-- [ ] `getByType(type)`: adds `.eq('resource_type', type)` unless `type === 'all'`
-- [ ] Resources page project filter and badges use `belongs_to_project`
+- [x] `getAll`: `.eq('is_published', true).order('publish_date', { ascending: false, nullsFirst: false })`
+- [x] `getByType(type)`: adds `.eq('resource_type', type)` unless `type === 'all'`
+- [x] Resources page project filter and badges use `belongs_to_project`
 **Verification:**
-- [ ] `npm run build`
-- [ ] Resources page: newest first, undated last; the type and project filters work
+- [x] `npm run build`
+- [x] Resources page: newest first, undated last; the type and project filters work
 **Dependencies:** None · **Files:** `services/resources.service.ts`, `models/index.ts`, `pages/resources/resources.component.ts` · **Scope:** S
 
 ## Checkpoint B

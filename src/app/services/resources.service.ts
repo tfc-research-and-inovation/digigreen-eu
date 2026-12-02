@@ -1,30 +1,41 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
+import { Observable, from, map } from 'rxjs';
 import { Resource } from '../models';
+import { Supabase } from './supabase';
 
 @Injectable({ providedIn: 'root' })
 export class ResourcesService {
-  private http = inject(HttpClient);
-  private url = '/data/resources.json';
+  private readonly client = inject(Supabase).client;
 
+  /** Published resources, newest first, undated last. Explicit filter: admins can read drafts via RLS. */
   getAll(): Observable<Resource[]> {
-    return this.http.get<Resource[]>(this.url).pipe(
-      map(items => items
-        .filter(r => r.is_published)
-        .sort((a, b) => {
-          if (!a.publish_date) return 1;
-          if (!b.publish_date) return -1;
-          return new Date(b.publish_date).getTime() - new Date(a.publish_date).getTime();
-        })
-      )
-    );
+    return this.toList(this.published());
   }
 
   getByType(type: string): Observable<Resource[]> {
-    return this.getAll().pipe(
-      map(items => type === 'all' ? items : items.filter(r => r.resource_type === type))
+    const query = this.published();
+    return this.toList(type === 'all' ? query : query.eq('resource_type', type));
+  }
+
+  private published() {
+    return this.client
+      .from('resources')
+      .select('*')
+      .eq('is_published', true)
+      .order('publish_date', { ascending: false, nullsFirst: false });
+  }
+
+  private toList(
+    query: PromiseLike<{ data: Resource[] | null; error: unknown }>,
+  ): Observable<Resource[]> {
+    return from(query).pipe(
+      map(({ data, error }) => {
+        if (error) {
+          console.error(error);
+          throw error;
+        }
+        return data ?? [];
+      }),
     );
   }
 }
-

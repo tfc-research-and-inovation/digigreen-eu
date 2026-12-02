@@ -135,9 +135,9 @@ const TYPE_COLORS: Record<string, string> = {
                         <span [class]="typeColor(r.resource_type)" class="px-2 py-0.5 text-xs rounded-full font-medium">
                           {{ r.resource_type }}
                         </span>
-                        @if (r.belongsToProject) {
+                        @if (r.belongs_to_project) {
                           <span
-                            class="px-2 py-0.5 text-xs border border-[#E8E4DC] rounded-full text-[#5A6B5E]">{{ r.belongsToProject }}</span>
+                            class="px-2 py-0.5 text-xs border border-[#E8E4DC] rounded-full text-[#5A6B5E]">{{ r.belongs_to_project }}</span>
                         }
                         @if (r.deliverable_number) {
                           <span
@@ -196,7 +196,7 @@ export class ResourcesComponent implements OnInit {
   readonly resourceTypes = RESOURCE_TYPES;
 
   projects = computed(() =>
-    [...new Set(this.all().map(r => r.belongsToProject).filter((p): p is string => !!p))].sort()
+    [...new Set(this.all().map(r => r.belongs_to_project).filter((p): p is string => !!p))].sort()
   );
 
   filtered = computed(() => {
@@ -205,7 +205,7 @@ export class ResourcesComponent implements OnInit {
     const q = this.searchTerm().trim().toLowerCase();
     return this.all().filter(r =>
       (type === 'all' || r.resource_type === type) &&
-      (project === 'all' || r.belongsToProject === project) &&
+      (project === 'all' || r.belongs_to_project === project) &&
       (!q || [r.title, r.description, r.authors, r.deliverable_number]
         .some(f => f?.toLowerCase().includes(q)))
     );

@@ -8,20 +8,7 @@ export type Partner = Tables<'partners'>;
 
 export type SisterProject = Tables<'projects'>;
 
-export interface Resource {
-  id: string;
-  title: string;
-  resource_type: 'Deliverable' | 'Publication' | 'Better Practice Guide' | 'Policy Brief' | 'Data & DMP';
-  description: string;
-  file_url: string;
-  publish_date: string;
-  authors: string;
-  work_package?: string;
-  deliverable_number?: string;
-  is_published: boolean;
-  hide_publish_day?: boolean;
-  belongsToProject?: string;
-}
+export type Resource = Tables<'resources'>;
 
 
 export interface Tool {

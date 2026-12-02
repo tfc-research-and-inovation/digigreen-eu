@@ -51,7 +51,7 @@ Order: the small, known pattern first (T1), then the slices with field renames (
 
 ### Phase 2: Published content
 - [x] Task 4: News: `NewsService` (published, latest, archived, by id) + `NewsItem` from types
-- [ ] Task 5: Resources: `ResourcesService` + `Resource` from types + `belongs_to_project`
+- [x] Task 5: Resources: `ResourcesService` + `Resource` from types + `belongs_to_project`
 
 ### Checkpoint B
 - [ ] Build clean; News, News detail, Archive, Home (news) and Resources match; drafts hidden when logged in as admin
