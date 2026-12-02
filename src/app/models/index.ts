@@ -2,18 +2,7 @@ import {Tables} from '../types/database.types';
 
 export type Event = Tables<'events'>;
 
-export interface NewsItem {
-  id: string;
-  title: string;
-  excerpt: string;
-  content?: string;
-  image_url?: string;
-  image_alt?: string;
-  publish_date: string;
-  tags?: string[];
-  is_archived: boolean;
-  is_published: boolean;
-}
+export type NewsItem = Tables<'news'>;
 
 export type Partner = Tables<'partners'>;
 

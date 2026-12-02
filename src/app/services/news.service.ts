@@ -1,37 +1,61 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
+import { Observable, from, map } from 'rxjs';
 import { NewsItem } from '../models';
+import { Supabase } from './supabase';
 
 @Injectable({ providedIn: 'root' })
 export class NewsService {
-  private http = inject(HttpClient);
-  private url = '/data/news.json';
+  private readonly client = inject(Supabase).client;
 
-  getAll(): Observable<NewsItem[]> {
-    return this.http.get<NewsItem[]>(this.url);
+  /** Published news only: logged-in admins can read drafts through RLS. */
+  private published() {
+    return this.client.from('news').select('*').eq('is_published', true);
   }
 
   getPublished(): Observable<NewsItem[]> {
-    return this.getAll().pipe(
-      map(items => items.filter(n => n.is_published && !n.is_archived)
-        .sort((a, b) => new Date(b.publish_date).getTime() - new Date(a.publish_date).getTime()))
+    return this.toList(
+      this.published().eq('is_archived', false).order('publish_date', { ascending: false }),
     );
   }
 
   getLatest(count: number): Observable<NewsItem[]> {
-    return this.getPublished().pipe(map(items => items.slice(0, count)));
+    return this.toList(
+      this.published()
+        .eq('is_archived', false)
+        .order('publish_date', { ascending: false })
+        .limit(count),
+    );
   }
 
   getArchived(): Observable<NewsItem[]> {
-    return this.getAll().pipe(
-      map(items => items.filter(n => n.is_archived)
-        .sort((a, b) => new Date(b.publish_date).getTime() - new Date(a.publish_date).getTime()))
+    return this.toList(
+      this.published().eq('is_archived', true).order('publish_date', { ascending: false }),
     );
   }
 
   getById(id: string): Observable<NewsItem | undefined> {
-    return this.getAll().pipe(map(items => items.find(n => n.id === id)));
+    return from(this.published().eq('id', id).maybeSingle()).pipe(
+      map(({ data, error }) => {
+        if (error) {
+          console.error(error);
+          throw error;
+        }
+        return data ?? undefined;
+      }),
+    );
+  }
+
+  private toList(
+    query: PromiseLike<{ data: NewsItem[] | null; error: unknown }>,
+  ): Observable<NewsItem[]> {
+    return from(query).pipe(
+      map(({ data, error }) => {
+        if (error) {
+          console.error(error);
+          throw error;
+        }
+        return data ?? [];
+      }),
+    );
   }
 }
-

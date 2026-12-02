@@ -16,7 +16,7 @@ import { NewsItem } from '../../models';
       }
       <div class="p-6 flex flex-col flex-1">
         <div class="flex flex-wrap gap-2 mb-3">
-          @for (tag of (item.tags ?? []); track tag) {
+          @for (tag of item.tags; track tag) {
             <span class="px-2 py-0.5 text-xs bg-[#7C9082]/10 text-[#7C9082] rounded-full">{{ tag }}</span>
           }
         </div>

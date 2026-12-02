@@ -43,16 +43,16 @@ Before each browser check: `npm run db:start && npm run db:reset`, then `npm sta
 - [ ] Members, Projects and Home events match the seed data
 - [ ] Review with the user before Phase 2
 
-## Task 4: News from Supabase
+## Task 4: News from Supabase ✅
 **Description:** `NewsService` reads `news`, always filtered by `is_published = true`. `NewsItem = Tables<'news'>`.
 **Acceptance:**
-- [ ] `getPublished`: `is_archived = false`, `publish_date` desc; `getLatest(n)` adds `.limit(n)`; `getArchived`: `is_archived = true`, `publish_date` desc
-- [ ] `getById(id)`: `.eq('id', id).maybeSingle()`; returns `undefined` when not found, so the not-found state still works
-- [ ] `getAll` is removed if nothing uses it, otherwise filtered by `is_published` as well
-- [ ] All news consumers compile with the nullable fields (`image_url`, `content`, …)
+- [x] `getPublished`: `is_archived = false`, `publish_date` desc; `getLatest(n)` adds `.limit(n)`; `getArchived`: `is_archived = true`, `publish_date` desc
+- [x] `getById(id)`: `.eq('id', id).maybeSingle()`; returns `undefined` when not found, so the not-found state still works
+- [x] `getAll` is removed if nothing uses it, otherwise filtered by `is_published` as well
+- [x] All news consumers compile with the nullable fields (`image_url`, `content`, …)
 **Verification:**
-- [ ] `npm run build`
-- [ ] Home (3 latest), News list, Archive and `/news/<id>` render; `/news/does-not-exist` shows the not-found state
+- [x] `npm run build`
+- [x] Home (3 latest), News list, Archive and `/news/<id>` render; `/news/does-not-exist` shows the not-found state
 **Dependencies:** None · **Files:** `services/news.service.ts`, `models/index.ts`, `components/news/news-card.component.ts`, `components/home/news-teaser.component.ts`, `pages/news-detail/news-detail.component.ts` (+ `news`/`archive` pages only if types force it) · **Scope:** M
 
 ## Task 5: Resources from Supabase

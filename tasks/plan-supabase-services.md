@@ -50,7 +50,7 @@ Order: the small, known pattern first (T1), then the slices with field renames (
 - [ ] `npm run build` clean; Members, Projects and Home (events) match today's content
 
 ### Phase 2: Published content
-- [ ] Task 4: News: `NewsService` (published, latest, archived, by id) + `NewsItem` from types
+- [x] Task 4: News: `NewsService` (published, latest, archived, by id) + `NewsItem` from types
 - [ ] Task 5: Resources: `ResourcesService` + `Resource` from types + `belongs_to_project`
 
 ### Checkpoint B
