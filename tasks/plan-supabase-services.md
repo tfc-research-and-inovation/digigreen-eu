@@ -42,7 +42,7 @@ Order: the small, known pattern first (T1), then the slices with field renames (
 ## Task List
 
 ### Phase 1: Services with simple ordering
-- [ ] Task 1: Partners: restore `sort_order` ordering and remove leftover JSON code
+- [x] Task 1: Partners: restore `sort_order` ordering and remove leftover JSON code
 - [ ] Task 2: Projects: `ProjectsService` + `SisterProject` from types + field renames
 - [ ] Task 3: Events: `EventsService` + `Event` from types
 

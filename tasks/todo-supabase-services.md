@@ -7,14 +7,14 @@ Before each browser check: `npm run db:start && npm run db:reset`, then `npm sta
 ## Task 0: Rename SisterProjectsService → ProjectsService ✅
 - [x] `services/projects.service.ts`, class `ProjectsService`; consumer updated; `npm run build` passes
 
-## Task 1: Partners ordering and cleanup
+## Task 1: Partners ordering and cleanup ✅
 **Description:** `PartnersService` already queries Supabase but lost the ordering. Restore it and remove the dead JSON code.
 **Acceptance:**
-- [ ] Query uses `.order('sort_order')`
-- [ ] `HttpClient`, `url` and the commented-out code are removed from the service; the commented `Partner` interface is removed from models
+- [x] Query uses `.order('sort_order')`
+- [x] `HttpClient`, `url` and the commented-out code are removed from the service; the commented `Partner` interface is removed from models
 **Verification:**
-- [ ] `npm run build`
-- [ ] Members page: partners in `sort_order` order, coordinator shown as before
+- [x] `npm run build`
+- [x] Members page: partners in `sort_order` order, coordinator shown as before
 **Dependencies:** None · **Files:** `services/partners.service.ts`, `models/index.ts` · **Scope:** XS
 
 ## Task 2: Projects from Supabase
