@@ -24,6 +24,10 @@ export const adminRoutes: Routes = [
         loadComponent: () => import('./news/admin-news-edit').then(m => m.AdminNewsEdit),
       },
       {
+        path: 'events',
+        loadComponent: () => import('./events/admin-events').then(m => m.AdminEvents),
+      },
+      {
         path: 'resources',
         loadComponent: () => import('./resources/admin-resources').then(m => m.AdminResources),
       },

@@ -35,6 +35,7 @@ export class AdminShell {
   protected readonly menu = [
     { label: 'Dashboard', path: '/admin', icon: 'fa-solid fa-gauge' },
     { label: 'News', path: '/admin/news', icon: 'fa-solid fa-newspaper' },
+    { label: 'Events', path: '/admin/events', icon: 'fa-solid fa-calendar-days' },
     { label: 'Resources', path: '/admin/resources', icon: 'fa-solid fa-file-lines' },
     { label: 'Projects', path: '/admin/projects', icon: 'fa-solid fa-diagram-project' },
   ];

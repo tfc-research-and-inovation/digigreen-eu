@@ -3,21 +3,25 @@ import { Observable, from, map } from 'rxjs';
 import { Supabase } from '../services/supabase';
 import { Tables } from '../types/database.types';
 
-export type AdminTable = 'news' | 'resources' | 'projects';
+export type AdminTable = 'news' | 'resources' | 'projects' | 'events';
 export const PAGE_SIZE = 10;
 
 @Injectable({ providedIn: 'root' })
 export class AdminDataService {
   private readonly client = inject(Supabase).client;
 
-  /** One page of rows, newest first, plus the total row count. */
-  page<T extends AdminTable>(table: T, page: number): Observable<{ rows: Tables<T>[]; total: number }> {
+  /** One page of rows, sorted by `orderBy` descending (newest first by default), plus the total row count. */
+  page<T extends AdminTable>(
+    table: T,
+    page: number,
+    orderBy = 'created_at',
+  ): Observable<{ rows: Tables<T>[]; total: number }> {
     const start = page * PAGE_SIZE;
     return from(
       this.client
         .from(table)
         .select('*', { count: 'exact' })
-        .order('created_at', { ascending: false })
+        .order(orderBy, { ascending: false })
         .range(start, start + PAGE_SIZE - 1),
     ).pipe(
       map(({ data, count, error }) => {
