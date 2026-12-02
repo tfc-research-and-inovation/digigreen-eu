@@ -1,17 +1,21 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
+import { Observable, from, map } from 'rxjs';
 import { SisterProject } from '../models';
+import { Supabase } from './supabase';
 
 @Injectable({ providedIn: 'root' })
 export class ProjectsService {
-  private http = inject(HttpClient);
-  private url = '/data/sister-projects.json';
+  private readonly client = inject(Supabase).client;
 
   getAll(): Observable<SisterProject[]> {
-    return this.http.get<SisterProject[]>(this.url).pipe(
-      map(items => items.sort((a, b) => a.order - b.order))
+    return from(this.client.from('projects').select('*').order('sort_order')).pipe(
+      map(({ data, error }) => {
+        if (error) {
+          console.error(error);
+          throw error;
+        }
+        return data;
+      }),
     );
   }
 }
-

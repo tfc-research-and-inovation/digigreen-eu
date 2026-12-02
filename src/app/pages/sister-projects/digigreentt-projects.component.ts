@@ -79,10 +79,10 @@ export class DigigreenTTProjectsComponent implements OnInit {
   filterStatus = signal('All');
 
   featured = () => this.projects().filter(p => p.is_featured);
-  isCoordinator = computed(() => this.projects().filter(p => p.isCoordinator));
+  isCoordinator = computed(() => this.projects().filter(p => p.is_coordinator));
   filteredProjects = () => {
     const status = this.filterStatus();
-    return this.projects().filter(p => (status === 'All' || p.status === status) && !p.featured_only && !p.isCoordinator);
+    return this.projects().filter(p => (status === 'All' || p.status === status) && !p.featured_only && !p.is_coordinator);
   };
 
 

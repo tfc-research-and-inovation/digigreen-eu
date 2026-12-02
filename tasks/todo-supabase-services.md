@@ -17,15 +17,15 @@ Before each browser check: `npm run db:start && npm run db:reset`, then `npm sta
 - [x] Members page: partners in `sort_order` order, coordinator shown as before
 **Dependencies:** None · **Files:** `services/partners.service.ts`, `models/index.ts` · **Scope:** XS
 
-## Task 2: Projects from Supabase
+## Task 2: Projects from Supabase ✅
 **Description:** `ProjectsService.getAll()` reads `projects`. `SisterProject = Tables<'projects'>`, which renames `order`/`isCoordinator`/`belongsToProject`.
 **Acceptance:**
-- [ ] `from('projects').select('*').order('sort_order')`, with the error pattern from the spec
-- [ ] `SisterProject` is `Tables<'projects'>`; the projects page and `project-card` use `is_coordinator` / `belongs_to_project` / `sort_order`
-- [ ] Coordinator, featured and status filters behave as before
+- [x] `from('projects').select('*').order('sort_order')`, with the error pattern from the spec
+- [x] `SisterProject` is `Tables<'projects'>`; the projects page and `project-card` use `is_coordinator` / `belongs_to_project` / `sort_order`
+- [x] Coordinator, featured and status filters behave as before
 **Verification:**
-- [ ] `npm run build`
-- [ ] Projects page: same cards, same order, coordinator section and status filter work; a `/rest/v1/projects` request is visible
+- [x] `npm run build`
+- [x] Projects page: same cards, same order, coordinator section and status filter work; a `/rest/v1/projects` request is visible
 **Dependencies:** None · **Files:** `services/projects.service.ts`, `models/index.ts`, `pages/sister-projects/digigreentt-projects.component.ts`, `components/sister-projects/project-card.component.ts` · **Scope:** M
 
 ## Task 3: Events from Supabase

@@ -28,22 +28,7 @@ export interface NewsItem {
 
 export type Partner = Tables<'partners'>;
 
-export interface SisterProject {
-  id: string;
-  name: string;
-  description: string;
-  website?: string;
-  logo_url?: string;
-  status: 'Onboard' | 'Collaborator';
-  tags?: string[];
-  contact_name?: string;
-  contact_email?: string;
-  is_featured: boolean;
-  order: number;
-  featured_only?: boolean;
-  belongsToProject?: string;
-  isCoordinator?: boolean;
-}
+export type SisterProject = Tables<'projects'>;
 
 export interface Resource {
   id: string;
