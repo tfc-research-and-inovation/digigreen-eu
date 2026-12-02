@@ -28,6 +28,10 @@ export const adminRoutes: Routes = [
         loadComponent: () => import('./events/admin-events').then(m => m.AdminEvents),
       },
       {
+        path: 'events/:id',
+        loadComponent: () => import('./events/admin-event-edit').then(m => m.AdminEventEdit),
+      },
+      {
         path: 'resources',
         loadComponent: () => import('./resources/admin-resources').then(m => m.AdminResources),
       },
