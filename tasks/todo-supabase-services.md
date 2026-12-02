@@ -39,9 +39,9 @@ Before each browser check: `npm run db:start && npm run db:reset`, then `npm sta
 **Dependencies:** None · **Files:** `services/events.service.ts`, `models/index.ts`, `components/home/events-teaser.component.ts`, `pages/home/home.component.ts` · **Scope:** S
 
 ## Checkpoint A
-- [ ] `npm run build` clean
-- [ ] Members, Projects and Home events match the seed data
-- [ ] Review with the user before Phase 2
+- [x] `npm run build` clean
+- [x] Members, Projects and Home events match the seed data
+- [x] Review with the user before Phase 2
 
 ## Task 4: News from Supabase ✅
 **Description:** `NewsService` reads `news`, always filtered by `is_published = true`. `NewsItem = Tables<'news'>`.
@@ -67,9 +67,9 @@ Before each browser check: `npm run db:start && npm run db:reset`, then `npm sta
 **Dependencies:** None · **Files:** `services/resources.service.ts`, `models/index.ts`, `pages/resources/resources.component.ts` · **Scope:** S
 
 ## Checkpoint B
-- [ ] `npm run build` clean
-- [ ] Logged in as admin: unpublish one news item and one resource → hidden on the public pages (then republish)
-- [ ] Review with the user before Phase 3
+- [x] `npm run build` clean
+- [x] Logged in as admin: unpublish one news item and one resource → hidden on the public pages (then republish)
+- [x] Review with the user before Phase 3
 
 ## Task 6: Tools from Supabase ✅
 **Description:** Replace `httpResource` with `resource({ loader })` that queries `tools` ordered by `sort_order`. `Tool = Tables<'tools'>`.
@@ -81,19 +81,19 @@ Before each browser check: `npm run db:start && npm run db:reset`, then `npm sta
 - [x] `/tools` shows the published tools in order; the SSR HTML (view-source) contains the tool cards — N/A: `ng serve` returns a client-only shell for every route (no server render configured), so there is no SSR HTML to check
 **Dependencies:** None · **Files:** `pages/tools/tools.ts`, `pages/tools/tools.html`, `models/index.ts` · **Scope:** S
 
-## Task 7: Organizations from Supabase
+## Task 7: Organizations from Supabase ✅
 **Description:** Same as Task 6, for `organizations`.
 **Acceptance:**
-- [ ] `resource({ loader })` → `from('organizations').select('*').order('sort_order')`
-- [ ] All template states still work
+- [x] `resource({ loader })` → `from('organizations').select('*').order('sort_order')`
+- [x] All template states still work
 **Verification:**
-- [ ] `npm run build`
-- [ ] `/organizations` shows the published organizations in order
+- [x] `npm run build`
+- [x] `/organizations` shows the published organizations in order
 **Dependencies:** Task 6 (same pattern) · **Files:** `pages/organizations/organizations.ts`, `pages/organizations/organizations.html`, `models/index.ts` · **Scope:** S
 
 ## Checkpoint C: Complete
-- [ ] `grep -rn "'/data/" src` returns nothing
-- [ ] Network tab: no `/data/*.json` requests on any public page
-- [ ] All Success Criteria in the spec are checked
-- [ ] `public/data/*.json` still present (by decision)
-- [ ] Review with the user
+- [x] `grep -rn "'/data/" src` returns nothing
+- [x] Network tab: no `/data/*.json` requests on any public page
+- [x] All Success Criteria in the spec are checked
+- [x] `public/data/*.json` still present (by decision)
+- [x] Review with the user

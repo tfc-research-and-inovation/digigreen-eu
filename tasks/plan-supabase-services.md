@@ -47,22 +47,22 @@ Order: the small, known pattern first (T1), then the slices with field renames (
 - [x] Task 3: Events: `EventsService` + `Event` from types
 
 ### Checkpoint A
-- [ ] `npm run build` clean; Members, Projects and Home (events) match today's content
+- [x] `npm run build` clean; Members, Projects and Home (events) match today's content
 
 ### Phase 2: Published content
 - [x] Task 4: News: `NewsService` (published, latest, archived, by id) + `NewsItem` from types
 - [x] Task 5: Resources: `ResourcesService` + `Resource` from types + `belongs_to_project`
 
 ### Checkpoint B
-- [ ] Build clean; News, News detail, Archive, Home (news) and Resources match; drafts hidden when logged in as admin
+- [x] Build clean; News, News detail, Archive, Home (news) and Resources match; drafts hidden when logged in as admin
 
 ### Phase 3: Pages with `httpResource`
 - [x] Task 6: Tools: `resource()` + Supabase, `Tool` from types
-- [ ] Task 7: Organizations: `resource()` + Supabase, `Organization` from types
+- [x] Task 7: Organizations: `resource()` + Supabase, `Organization` from types
 
 ### Checkpoint C: Complete
-- [ ] `grep -rn "'/data/" src` is empty; no `/data/*.json` requests in the Network tab
-- [ ] All spec Success Criteria checked; review with the user
+- [x] `grep -rn "'/data/" src` is empty; no `/data/*.json` requests in the Network tab
+- [x] All spec Success Criteria checked; review with the user
 
 ## Risks and Mitigations
 | Risk | Impact | Mitigation |

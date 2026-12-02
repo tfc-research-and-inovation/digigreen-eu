@@ -110,12 +110,12 @@ No new unit tests (decided). Verification per task and at the end:
   beyond what a shared model rename forces.
 
 ## Success Criteria
-- [ ] No source file references `/data/*.json`.
-- [ ] All 7 sources above read from Supabase with ordering/filtering done in the query.
-- [ ] Every public page shows the same items and order as before (seed = current JSON content).
-- [ ] Drafts (unpublished news/resources) never appear publicly, even when logged in as admin.
-- [ ] Partners are ordered by `sort_order` again.
-- [ ] `npm run build` passes.
+- [x] No source file references `/data/*.json`.
+- [x] All 7 sources above read from Supabase with ordering/filtering done in the query.
+- [x] Every public page shows the same items and order as before (seed = current JSON content).
+- [x] Drafts (unpublished news/resources) never appear publicly, even when logged in as admin.
+- [x] Partners are ordered by `sort_order` again.
+- [x] `npm run build` passes.
 
 ## Open Questions
 None blocking. Note: `is_upcoming` remains a manual column (unchanged behaviour); deriving it from
