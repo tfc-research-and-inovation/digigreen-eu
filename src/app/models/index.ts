@@ -1,17 +1,6 @@
 import {Tables} from '../types/database.types';
 
-export interface Event {
-  id: number;
-  title: string;
-  description?: string;
-  event_date: string;
-  event_time?: string;
-  location?: string;
-  event_type?: 'Roundtable' | 'Workshop' | 'Hackathon' | 'Conference' | 'Webinar' | 'Other';
-  registration_url?: string;
-  is_upcoming: boolean;
-  url: string
-}
+export type Event = Tables<'events'>;
 
 export interface NewsItem {
   id: string;

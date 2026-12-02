@@ -1,26 +1,34 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
+import { Observable, from, map } from 'rxjs';
 import { Event } from '../models';
+import { Supabase } from './supabase';
 
 @Injectable({ providedIn: 'root' })
 export class EventsService {
-  private http = inject(HttpClient);
-  private url = '/data/events.json';
+  private readonly client = inject(Supabase).client;
 
   getAll(): Observable<Event[]> {
-    return this.http.get<Event[]>(this.url);
+    return this.toEvents(this.client.from('events').select('*').order('event_date'));
   }
 
   getUpcoming(count?: number): Observable<Event[]> {
-    return this.getAll().pipe(
-      map(items => {
-        const upcoming = items
-          .filter(e => e.is_upcoming)
-          .sort((a, b) => new Date(a.event_date).getTime() - new Date(b.event_date).getTime());
-        return count ? upcoming.slice(0, count) : upcoming;
-      })
+    const query = this.client
+      .from('events')
+      .select('*')
+      .eq('is_upcoming', true)
+      .order('event_date');
+    return this.toEvents(count ? query.limit(count) : query);
+  }
+
+  private toEvents(query: PromiseLike<{ data: Event[] | null; error: unknown }>): Observable<Event[]> {
+    return from(query).pipe(
+      map(({ data, error }) => {
+        if (error) {
+          console.error(error);
+          throw error;
+        }
+        return data ?? [];
+      }),
     );
   }
 }
-

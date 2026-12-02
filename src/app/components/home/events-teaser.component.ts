@@ -40,7 +40,7 @@ import { DatePipe } from '@angular/common';
 export class EventsTeaserComponent {
   @Input() events: Event[] = [];
 
-  protected openExternalLink(url: string) {
+  protected openExternalLink(url: string | null) {
     if(!url) return;
     window.open(url, '_blank');
   }

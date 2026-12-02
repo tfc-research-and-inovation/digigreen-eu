@@ -44,7 +44,7 @@ Order: the small, known pattern first (T1), then the slices with field renames (
 ### Phase 1: Services with simple ordering
 - [x] Task 1: Partners: restore `sort_order` ordering and remove leftover JSON code
 - [x] Task 2: Projects: `ProjectsService` + `SisterProject` from types + field renames
-- [ ] Task 3: Events: `EventsService` + `Event` from types
+- [x] Task 3: Events: `EventsService` + `Event` from types
 
 ### Checkpoint A
 - [ ] `npm run build` clean; Members, Projects and Home (events) match today's content

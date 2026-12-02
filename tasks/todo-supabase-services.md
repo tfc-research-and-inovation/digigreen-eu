@@ -28,14 +28,14 @@ Before each browser check: `npm run db:start && npm run db:reset`, then `npm sta
 - [x] Projects page: same cards, same order, coordinator section and status filter work; a `/rest/v1/projects` request is visible
 **Dependencies:** None · **Files:** `services/projects.service.ts`, `models/index.ts`, `pages/sister-projects/digigreentt-projects.component.ts`, `components/sister-projects/project-card.component.ts` · **Scope:** M
 
-## Task 3: Events from Supabase
+## Task 3: Events from Supabase ✅
 **Description:** `EventsService` reads `events`; `Event = Tables<'events'>` (`id` becomes `string`).
 **Acceptance:**
-- [ ] `getAll`: `.order('event_date')`; `getUpcoming(n)`: `.eq('is_upcoming', true).order('event_date')`, plus `.limit(n)` when `n` is given
-- [ ] `events-teaser` and `home` compile with the nullable fields
+- [x] `getAll`: `.order('event_date')`; `getUpcoming(n)`: `.eq('is_upcoming', true).order('event_date')`, plus `.limit(n)` when `n` is given
+- [x] `events-teaser` and `home` compile with the nullable fields
 **Verification:**
-- [ ] `npm run build`
-- [ ] Home: up to 5 upcoming events, earliest first
+- [x] `npm run build`
+- [x] Home: up to 5 upcoming events, earliest first
 **Dependencies:** None · **Files:** `services/events.service.ts`, `models/index.ts`, `components/home/events-teaser.component.ts`, `pages/home/home.component.ts` · **Scope:** S
 
 ## Checkpoint A
