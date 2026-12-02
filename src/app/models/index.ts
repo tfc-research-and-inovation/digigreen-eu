@@ -11,14 +11,7 @@ export type SisterProject = Tables<'projects'>;
 export type Resource = Tables<'resources'>;
 
 
-export interface Tool {
-  id: string;
-  title: string;
-  url: string;
-  description?: string;
-  is_published: boolean;
-  order: number;
-}
+export type Tool = Tables<'tools'>;
 
 export interface Organization {
   id: string;

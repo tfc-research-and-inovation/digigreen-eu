@@ -71,14 +71,14 @@ Before each browser check: `npm run db:start && npm run db:reset`, then `npm sta
 - [ ] Logged in as admin: unpublish one news item and one resource → hidden on the public pages (then republish)
 - [ ] Review with the user before Phase 3
 
-## Task 6: Tools from Supabase
+## Task 6: Tools from Supabase ✅
 **Description:** Replace `httpResource` with `resource({ loader })` that queries `tools` ordered by `sort_order`. `Tool = Tables<'tools'>`.
 **Acceptance:**
-- [ ] Loader uses the shared `Supabase` client and throws on `error`; no JS `filter`/`sort`
-- [ ] `tools.html` loading, error, empty and list states still work (adjust `value()`/`hasValue()` use if needed)
+- [x] Loader uses the shared `Supabase` client and throws on `error`; no JS `filter`/`sort`
+- [x] `tools.html` loading, error, empty and list states still work (adjust `value()`/`hasValue()` use if needed)
 **Verification:**
-- [ ] `npm run build`
-- [ ] `/tools` shows the published tools in order; the SSR HTML (view-source) contains the tool cards
+- [x] `npm run build`
+- [x] `/tools` shows the published tools in order; the SSR HTML (view-source) contains the tool cards — N/A: `ng serve` returns a client-only shell for every route (no server render configured), so there is no SSR HTML to check
 **Dependencies:** None · **Files:** `pages/tools/tools.ts`, `pages/tools/tools.html`, `models/index.ts` · **Scope:** S
 
 ## Task 7: Organizations from Supabase

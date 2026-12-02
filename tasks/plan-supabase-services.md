@@ -57,7 +57,7 @@ Order: the small, known pattern first (T1), then the slices with field renames (
 - [ ] Build clean; News, News detail, Archive, Home (news) and Resources match; drafts hidden when logged in as admin
 
 ### Phase 3: Pages with `httpResource`
-- [ ] Task 6: Tools: `resource()` + Supabase, `Tool` from types
+- [x] Task 6: Tools: `resource()` + Supabase, `Tool` from types
 - [ ] Task 7: Organizations: `resource()` + Supabase, `Organization` from types
 
 ### Checkpoint C: Complete
@@ -68,7 +68,7 @@ Order: the small, known pattern first (T1), then the slices with field renames (
 | Risk | Impact | Mitigation |
 |---|---|---|
 | Optional fields become `string \| null` and break strict template / `@Input` types | Med | Fix in the same slice; prefer `@if (x)` guards over non-null assertions. The build is the gate. |
-| `resource()` loaders and SSR: the server render must wait for the loader | Med | Check the SSR HTML (view-source) for Tools/Organizations in T6. If it is empty, fall back to the service + `toSignal` pattern. |
+| `resource()` loaders and SSR: the server render must wait for the loader | N/A (no server render: every route is served as a client shell) | Check the SSR HTML (view-source) for Tools/Organizations in T6. If it is empty, fall back to the service + `toSignal` pattern. |
 | `getById` for an unknown or unpublished id now returns `null` instead of `undefined` | Low | Map `null` → `undefined` in the service so `news-detail` keeps its not-found branch. |
 | Resources with `publish_date = null` must stay last | Low | `nullsFirst: false`; check visually in T5. |
 | Admin session leaks drafts onto public pages | Med | Explicit `.eq('is_published', true)`; check at Checkpoint B while logged in. |
