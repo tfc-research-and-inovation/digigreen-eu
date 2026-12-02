@@ -10,16 +10,6 @@ export type SisterProject = Tables<'projects'>;
 
 export type Resource = Tables<'resources'>;
 
-
 export type Tool = Tables<'tools'>;
 
-export interface Organization {
-  id: string;
-  name: string;
-  website?: string | null;
-  description?: string;
-  logo_url?: string | null;
-  country?: string;
-  is_published: boolean;
-  order: number;
-}
+export type Organization = Tables<'organizations'>;
