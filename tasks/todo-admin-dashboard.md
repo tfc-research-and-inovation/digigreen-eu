@@ -2,17 +2,18 @@
 
 Spec: `docs/SPEC-admin-dashboard.md` · Plan: `tasks/plan-admin-dashboard.md`
 
-## Task 1: Service skeleton + Count tiles
+## Task 1: Service skeleton + Count tiles ✅ (code; your logged-in check pending)
 **Description:** Create `DashboardDataService` with `todayIso()` and `counts()`; replace the
 placeholder dashboard with the four count tiles.
 **Acceptance:**
-- [ ] `todayIso(now = new Date())` returns the local date as `YYYY-MM-DD` (unit tested)
-- [ ] `counts()` = `forkJoin` of `head: true` count queries: news total/published, resources total/published, events total/upcoming (`event_date >= today`), projects total; drafts = total − published
-- [ ] Tiles: News, Resources (total · published · drafts), Events (total · upcoming), Projects (total); each links to its list
-- [ ] Loading and "Failed to load counts." states
+- [x] `todayIso(now = new Date())` returns the local date as `YYYY-MM-DD` (unit tested)
+- [x] `counts()` = `forkJoin` of `head: true` count queries: news total/published, resources total/published, events total/upcoming (`event_date >= today`), projects total; drafts = total − published
+- [x] Tiles: News, Resources (total · published · drafts), Events (total · upcoming), Projects (total); each links to its list
+- [x] Loading and "Failed to load counts." states
 **Verification:**
-- [ ] `npm test`, `npm run build`
-- [ ] Counts match `select count(*) …` on the local DB
+- [x] `npm test`, `npm run build`
+- [x] Counts match `select count(*) …` on the local DB
+- Note: `counts(today)` takes `today` as a parameter (consistent with the other sections).
 **Dependencies:** None · **Files:** `admin/dashboard/dashboard-data.service.ts`, `…/dashboard-data.service.spec.ts`, `admin/dashboard/admin-dashboard.ts` · **Scope:** S
 
 ## Task 2: Upcoming events

@@ -34,7 +34,7 @@ Tasks 2–4 depend only on the Task 1 skeleton; they're independent of each othe
 ## Task List
 
 ### Phase 1: Foundation + first section
-- [ ] Task 1: Service skeleton, `todayIso`, `counts()`, Count tiles in the dashboard
+- [x] Task 1: Service skeleton, `todayIso`, `counts()`, Count tiles in the dashboard
 
 ### Phase 2: Remaining sections
 - [ ] Task 2: Upcoming events

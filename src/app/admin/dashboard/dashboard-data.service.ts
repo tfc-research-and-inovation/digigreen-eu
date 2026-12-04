@@ -1,0 +1,59 @@
+import { Injectable, inject } from '@angular/core';
+import { Observable, forkJoin, from, map } from 'rxjs';
+import { Supabase } from '../../services/supabase';
+
+export interface DashboardCounts {
+  news: { total: number; published: number; drafts: number };
+  resources: { total: number; published: number; drafts: number };
+  events: { total: number; upcoming: number };
+  projects: { total: number };
+}
+
+/** The browser's local date as `YYYY-MM-DD`. */
+export function todayIso(now = new Date()): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}
+
+/** Read-only queries for the admin dashboard. */
+@Injectable({ providedIn: 'root' })
+export class DashboardDataService {
+  private readonly client = inject(Supabase).client;
+
+  counts(today: string): Observable<DashboardCounts> {
+    const count = (query: PromiseLike<{ count: number | null; error: unknown }>) =>
+      from(query).pipe(
+        map(({ count, error }) => {
+          if (error) {
+            console.error(error);
+            throw error;
+          }
+          return count ?? 0;
+        }),
+      );
+    const head = { count: 'exact', head: true } as const;
+
+    return forkJoin({
+      newsTotal: count(this.client.from('news').select('id', head)),
+      newsPublished: count(this.client.from('news').select('id', head).eq('is_published', true)),
+      resourcesTotal: count(this.client.from('resources').select('id', head)),
+      resourcesPublished: count(
+        this.client.from('resources').select('id', head).eq('is_published', true),
+      ),
+      eventsTotal: count(this.client.from('events').select('id', head)),
+      eventsUpcoming: count(this.client.from('events').select('id', head).gte('event_date', today)),
+      projectsTotal: count(this.client.from('projects').select('id', head)),
+    }).pipe(
+      map(c => ({
+        news: { total: c.newsTotal, published: c.newsPublished, drafts: c.newsTotal - c.newsPublished },
+        resources: {
+          total: c.resourcesTotal,
+          published: c.resourcesPublished,
+          drafts: c.resourcesTotal - c.resourcesPublished,
+        },
+        events: { total: c.eventsTotal, upcoming: c.eventsUpcoming },
+        projects: { total: c.projectsTotal },
+      })),
+    );
+  }
+}
