@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { AddButton } from '../shared/add-button';
 import { TruncateTitleDirective } from '../../shared/truncate-title.directive';
 import { AdminDataService, PAGE_SIZE } from '../admin-data.service';
+import { resourceTypeColor } from '../../shared/resource-type-colors';
 
 @Component({
   selector: 'app-admin-resources',
@@ -33,7 +34,12 @@ import { AdminDataService, PAGE_SIZE } from '../admin-data.service';
                 <div class="w-80 truncate" appTruncateTitle>{{ row.title }}</div>
               </td>
               <td class="p-3">{{ row.belongs_to_project }}</td>
-              <td class="p-3">{{ row.resource_type }}</td>
+              <td class="p-3">
+                <span [class]="typeColor(row.resource_type)"
+                      class="px-2 py-0.5 text-xs rounded-full font-medium whitespace-nowrap">
+                  {{ row.resource_type }}
+                </span>
+              </td>
               <td class="p-3">{{ row.publish_date }}</td>
               <td class="p-3">{{ row.is_published ? 'Yes' : 'No' }}</td>
               <td class="p-3 space-x-3">
@@ -70,6 +76,7 @@ import { AdminDataService, PAGE_SIZE } from '../admin-data.service';
 export class AdminResources {
   private readonly admin = inject(AdminDataService);
 
+  protected readonly typeColor = resourceTypeColor;
   protected readonly page = signal(0);
   protected readonly data = rxResource({
     params: () => this.page(),

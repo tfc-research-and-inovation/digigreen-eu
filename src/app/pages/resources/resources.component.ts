@@ -6,16 +6,10 @@ import {Resource} from '../../models';
 import {PageHeaderComponent} from '../../components/shared/page-header.component';
 import {LoadingStateComponent} from '../../components/shared/loading-state.component';
 import {EmptyStateComponent} from '../../components/shared/empty-state.component';
+import {resourceTypeColor} from '../../shared/resource-type-colors';
 
 // const RESOURCE_TYPES = ['Deliverable', 'Publication', 'Better Practice Guide', 'Policy Brief', 'Data & DMP'];
 const RESOURCE_TYPES = ['Deliverable', 'Publication', 'Better Practice Guide', 'Policy Brief'];
-const TYPE_COLORS: Record<string, string> = {
-  'Deliverable': 'bg-blue-100 text-blue-800',
-  'Publication': 'bg-purple-100 text-purple-800',
-  'Better Practice Guide': 'bg-green-100 text-green-800',
-  'Policy Brief': 'bg-amber-100 text-amber-800',
-  'Data & DMP': 'bg-cyan-100 text-cyan-800',
-};
 
 @Component({
   selector: 'app-resources',
@@ -211,9 +205,7 @@ export class ResourcesComponent implements OnInit {
     );
   });
 
-  typeColor(type: string): string {
-    return TYPE_COLORS[type] ?? 'bg-gray-100 text-gray-800';
-  }
+  readonly typeColor = resourceTypeColor;
 
   setType(type: string) {
     this.selectedType.set(type);
