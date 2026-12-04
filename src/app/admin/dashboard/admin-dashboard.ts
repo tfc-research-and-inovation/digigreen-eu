@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { DashboardDataService, todayIso } from './dashboard-data.service';
+import { DashboardDataService, SECTION_LABELS, timeAgo, todayIso } from './dashboard-data.service';
 
 @Component({
   selector: 'app-admin-dashboard',
@@ -71,11 +71,70 @@ import { DashboardDataService, todayIso } from './dashboard-data.service';
         <p>Loading…</p>
       }
     </section>
+
+    <section class="mb-8">
+      <h2 class="text-lg font-semibold text-[#2D3436] mb-3">Recently edited</h2>
+      @if (recent.hasValue()) {
+        @if (recent.value().length) {
+          <ul class="bg-white rounded shadow text-sm divide-y">
+            @for (r of recent.value(); track r.section + r.id) {
+              <li>
+                <a [routerLink]="[r.section, r.id]" class="flex gap-4 p-3 hover:text-[#7C9082]">
+                  <span class="w-24 shrink-0 text-gray-500">{{ labels[r.section] }}</span>
+                  <span class="flex-1 truncate" [title]="r.label">{{ r.label }}</span>
+                  <span class="w-24 shrink-0 text-right text-gray-500">{{ timeAgo(r.updatedAt) }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="text-sm text-gray-500">Nothing edited yet</p>
+        }
+      } @else if (recent.error()) {
+        <p class="text-red-600">Failed to load recent edits.</p>
+      } @else {
+        <p>Loading…</p>
+      }
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-lg font-semibold text-[#2D3436] mb-3">
+        Needs attention
+        @if (attention.hasValue() && attention.value().length) {
+          <span class="ml-2 text-sm font-normal text-gray-500">({{ attention.value().length }})</span>
+        }
+      </h2>
+      @if (attention.hasValue()) {
+        @if (attention.value().length) {
+          <ul class="bg-white rounded shadow text-sm divide-y">
+            @for (a of attention.value(); track a.section + a.id + a.reason) {
+              <li>
+                <a [routerLink]="[a.section, a.id]" class="flex gap-4 p-3 hover:text-[#7C9082]">
+                  <span class="w-24 shrink-0 text-gray-500">{{ labels[a.section] }}</span>
+                  <span class="flex-1 truncate" [title]="a.label">{{ a.label }}</span>
+                  <span class="shrink-0 text-amber-700">
+                    <i class="fa-solid fa-triangle-exclamation mr-1"></i>{{ a.reason }}
+                  </span>
+                </a>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="text-sm text-gray-500">Nothing needs attention ✓</p>
+        }
+      } @else if (attention.error()) {
+        <p class="text-red-600">Failed to load items that need attention.</p>
+      } @else {
+        <p>Loading…</p>
+      }
+    </section>
   `,
 })
 export class AdminDashboard {
   private readonly dashboard = inject(DashboardDataService);
   protected readonly today = todayIso();
+  protected readonly labels = SECTION_LABELS;
+  protected readonly timeAgo = timeAgo;
 
   protected readonly counts = rxResource({
     stream: () => this.dashboard.counts(this.today),
@@ -83,5 +142,13 @@ export class AdminDashboard {
 
   protected readonly upcoming = rxResource({
     stream: () => this.dashboard.upcomingEvents(this.today),
+  });
+
+  protected readonly recent = rxResource({
+    stream: () => this.dashboard.recent(),
+  });
+
+  protected readonly attention = rxResource({
+    stream: () => this.dashboard.attention(this.today),
   });
 }

@@ -27,30 +27,31 @@ placeholder dashboard with the four count tiles.
 - [x] Rows match `select … where event_date >= current_date order by event_date limit 5`
 **Dependencies:** Task 1 · **Files:** `dashboard-data.service.ts`, `admin-dashboard.ts` · **Scope:** S
 
-## Task 3: Recently edited
+## Task 3: Recently edited ✅ (code; your logged-in check pending; not committed)
 **Description:** Last 5 edits across the four tables with relative time.
 **Acceptance:**
-- [ ] `recent()`: 4 queries (`id, title|name, updated_at`, `order updated_at desc`, `limit 5`) mapped to `{ section, id, label, updatedAt }`, merged with `mergeRecent`
-- [ ] `mergeRecent(lists, limit = 5)` sorts by `updatedAt desc` and cuts to `limit` (unit tested: cross-table order, limit, empty lists)
-- [ ] `timeAgo(iso, now)` → "just now" / "N min ago" / "N h ago" / "N d ago" (unit tested)
-- [ ] Rows: section label, label, time ago; link to the edit page; own loading/error state
+- [x] `recent()`: 4 queries (`id, title|name, updated_at`, `order updated_at desc`, `limit 5`) mapped to `{ section, id, label, updatedAt }`, merged with `mergeRecent`
+- [x] `mergeRecent(lists, limit = 5)` sorts by `updatedAt desc` and cuts to `limit` (unit tested: cross-table order, limit, empty lists)
+- [x] `timeAgo(iso, now)` → "just now" / "N min ago" / "N h ago" / "N d ago" (unit tested)
+- [x] Rows: section label, label, time ago; link to the edit page; own loading/error state
 **Verification:**
-- [ ] `npm test`, `npm run build`
+- [x] `npm test`, `npm run build`
 **Dependencies:** Task 1 · **Files:** `dashboard-data.service.ts`, `dashboard-data.service.spec.ts`, `admin-dashboard.ts` · **Scope:** S
 
-## Task 4: Needs attention
+## Task 4: Needs attention ✅ (code; your logged-in check pending; not committed)
 **Description:** One list of everything that needs fixing, shown in full.
 **Acceptance:**
-- [ ] `attention(today)` runs the six checks: draft news, draft resources, past events with `is_upcoming`, news missing `image_url` **or** `image_alt` (null or `''`), resources without `publish_date`, projects without `logo_url` (null or `''`)
-- [ ] Each item `{ section, id, label, reason }`; a row can appear once per reason; no cap
-- [ ] Rows link to the edit page; empty state "Nothing needs attention ✓"; own loading/error state
-- [ ] Placed first on the page (above the tiles)
+- [x] `attention(today)` runs the five checks: draft news, draft resources, past events with `is_upcoming`, news missing `image_url` **or** `image_alt` (null or `''`), resources without `publish_date`
+- [x] Each item `{ section, id, label, reason }`; a row can appear once per reason; no cap
+- [x] Rows link to the edit page; empty state "Nothing needs attention ✓"; own loading/error state
+- [x] Placed last on the page (after Recently edited)
 **Verification:**
-- [ ] `npm run build`
-- [ ] Each check's results match the equivalent SQL on the local DB
+- [x] `npm run build`
+- [x] Each check's results match the equivalent SQL on the local DB
+- Note: local seed gives 9 items — 3 past events marked upcoming, 6 news with an image but no alt text. Project logo check dropped (spec decision 3).
 **Dependencies:** Task 1 · **Files:** `dashboard-data.service.ts`, `admin-dashboard.ts` · **Scope:** M
 
 ## Checkpoint: Complete
-- [ ] `npm test` and `npm run build` clean
+- [x] `npm test` and `npm run build` clean
 - [ ] Your browser check (spec Testing Strategy 1–5) passed
 - [ ] Spec success criteria ticked

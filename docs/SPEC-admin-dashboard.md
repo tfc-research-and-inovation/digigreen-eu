@@ -11,21 +11,7 @@ Scope: the four sections the admin manages — **News, Events, Resources, Projec
 
 ### Sections (top to bottom)
 
-**1. Needs attention** — one list, each item links to `/admin/<section>/<id>`:
-| Check | Query |
-|---|---|
-| Draft news | `news.is_published = false` |
-| Draft resources | `resources.is_published = false` |
-| Past event still flagged upcoming | `events.is_upcoming = true and event_date < today` |
-| News missing image or alt text | `news.image_url is null or image_alt is null` (also `''`) |
-| Resource without publish date | `resources.publish_date is null` |
-| Project without logo | `projects.logo_url is null` (also `''`) |
-
-Each item shows: section label, title (`name` for projects), and the reason (e.g. "Draft",
-"Past but marked upcoming"). An item may appear more than once if it has several problems.
-Empty → "Nothing needs attention ✓".
-
-**2. Count tiles** — one tile per section, linking to its list:
+**1. Count tiles** — one tile per section, linking to its list:
 | Tile | Shows |
 |---|---|
 | News | total · published · drafts |
@@ -34,14 +20,27 @@ Empty → "Nothing needs attention ✓".
 | Projects | total |
 Counts use `select('id', { count: 'exact', head: true })` (no rows transferred).
 
-**3. Upcoming events** — next 5 events with `event_date >= today`, ordered `event_date asc`:
+**2. Upcoming events** — next 5 events with `event_date >= today`, ordered `event_date asc`:
 date (`dd-MM-yyyy`), title, `event_type`, `location`; each links to its edit page. A "+ New event"
 link to `/admin/events/new`. Empty → "No upcoming events".
-Based on the **date**, not the `is_upcoming` flag (flag mismatches are reported in section 1).
+Based on the **date**, not the `is_upcoming` flag (flag mismatches are reported in section 4).
 
-**4. Recently edited** — last 5 rows across the four tables by `updated_at desc`:
+**3. Recently edited** — last 5 rows across the four tables by `updated_at desc`:
 section label, title/name, relative time ("2 h ago", via a tiny helper, no new dependency);
 links to the edit page. Implemented as 4 queries (`limit 5` each) merged and cut to 5 client-side.
+
+**4. Needs attention** — one list, each item links to `/admin/<section>/<id>`:
+| Check | Query |
+|---|---|
+| Draft news | `news.is_published = false` |
+| Draft resources | `resources.is_published = false` |
+| Past event still flagged upcoming | `events.is_upcoming = true and event_date < today` |
+| News missing image or alt text | `news.image_url is null or image_alt is null` (also `''`) |
+| Resource without publish date | `resources.publish_date is null` |
+
+Each item shows: section label, title, and the reason (e.g. "Draft",
+"Past but marked upcoming"). An item may appear more than once if it has several problems.
+Empty → "Nothing needs attention ✓".
 
 "Today" = the browser's local date as `YYYY-MM-DD`.
 
@@ -101,7 +100,7 @@ npm start                     # http://localhost:4200/admin
 
 ## Success Criteria
 - [ ] `/admin` shows the four sections in the order above.
-- [ ] Needs attention lists exactly the rows matching the six checks; empty state works.
+- [ ] Needs attention lists exactly the rows matching the five checks; empty state works.
 - [ ] Tiles show correct counts and link to their lists.
 - [ ] Upcoming events: `event_date >= today`, ascending, max 5, "+ New event" link.
 - [ ] Recently edited: 5 most recent across the four tables, with relative time.
@@ -111,6 +110,8 @@ npm start                     # http://localhost:4200/admin
 ## Decisions
 1. Needs attention shows **all** items (no cap).
 2. News is flagged when the image **or** the alt text is missing.
+3. No "project without logo" check (no project has a logo; it would always list all of them).
+4. Order on the page: Count tiles, Upcoming events, Recently edited, Needs attention.
 
 ## Open Questions
 None.
