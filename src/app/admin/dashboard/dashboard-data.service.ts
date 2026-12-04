@@ -1,6 +1,9 @@
 import { Injectable, inject } from '@angular/core';
 import { Observable, forkJoin, from, map } from 'rxjs';
 import { Supabase } from '../../services/supabase';
+import { Tables } from '../../types/database.types';
+
+export const DASHBOARD_LIMIT = 5;
 
 export interface DashboardCounts {
   news: { total: number; published: number; drafts: number };
@@ -19,6 +22,26 @@ export function todayIso(now = new Date()): string {
 @Injectable({ providedIn: 'root' })
 export class DashboardDataService {
   private readonly client = inject(Supabase).client;
+
+  /** The next events from `today` on, soonest first. */
+  upcomingEvents(today: string): Observable<Tables<'events'>[]> {
+    return from(
+      this.client
+        .from('events')
+        .select('*')
+        .gte('event_date', today)
+        .order('event_date', { ascending: true })
+        .limit(DASHBOARD_LIMIT),
+    ).pipe(
+      map(({ data, error }) => {
+        if (error) {
+          console.error(error);
+          throw error;
+        }
+        return data;
+      }),
+    );
+  }
 
   counts(today: string): Observable<DashboardCounts> {
     const count = (query: PromiseLike<{ count: number | null; error: unknown }>) =>

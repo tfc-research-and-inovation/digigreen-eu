@@ -16,15 +16,15 @@ placeholder dashboard with the four count tiles.
 - Note: `counts(today)` takes `today` as a parameter (consistent with the other sections).
 **Dependencies:** None · **Files:** `admin/dashboard/dashboard-data.service.ts`, `…/dashboard-data.service.spec.ts`, `admin/dashboard/admin-dashboard.ts` · **Scope:** S
 
-## Task 2: Upcoming events
+## Task 2: Upcoming events ✅ (code; your logged-in check pending; not committed)
 **Description:** Next 5 events by date with a "+ New event" link.
 **Acceptance:**
-- [ ] `upcomingEvents(today)`: `event_date >= today`, `order event_date asc`, `limit 5`
-- [ ] Rows: date (`dd-MM-yyyy`), title, event_type, location; each links to `/admin/events/:id`
-- [ ] "+ New event" → `/admin/events/new`; empty state "No upcoming events"; own loading/error state
+- [x] `upcomingEvents(today)`: `event_date >= today`, `order event_date asc`, `limit 5`
+- [x] Rows: date (`dd-MM-yyyy`), title, event_type, location; each links to `/admin/events/:id`
+- [x] "+ New event" → `/admin/events/new`; empty state "No upcoming events"; own loading/error state
 **Verification:**
-- [ ] `npm run build`
-- [ ] Rows match `select … where event_date >= current_date order by event_date limit 5`
+- [x] `npm run build`
+- [x] Rows match `select … where event_date >= current_date order by event_date limit 5`
 **Dependencies:** Task 1 · **Files:** `dashboard-data.service.ts`, `admin-dashboard.ts` · **Scope:** S
 
 ## Task 3: Recently edited
